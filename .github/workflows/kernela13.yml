@@ -15,6 +15,7 @@ jobs:
     - name: Install tools
       run: |
         sudo apt-get update && sudo apt-get install -y pahole libelf-dev zstd brotli python3
+        sudo ln -sf /usr/bin/python3 /usr/bin/python && sudo ln -sf /usr/bin/python3 /usr/bin/python2
         DIR="$(readlink -f .)"
         PARENT_DIR="$(readlink -f "${DIR}/..")"
         git clone https://gitlab.com/tejas101k/clang-r450784d.git/ "$PARENT_DIR/clang-r450784d" --depth=1
