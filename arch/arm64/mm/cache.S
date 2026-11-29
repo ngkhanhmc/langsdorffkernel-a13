@@ -57,7 +57,11 @@ SYM_FUNC_START(caches_clean_inval_pou)
 	caches_clean_inval_pou_macro
 	ret
 SYM_FUNC_END(caches_clean_inval_pou)
-SYM_FUNC_ALIAS(__flush_icache_range, caches_clean_inval_pou)
+
+SYM_FUNC_START(__flush_icache_range)
+	caches_clean_inval_pou_macro
+	ret
+SYM_FUNC_END(__flush_icache_range)
 EXPORT_SYMBOL(__flush_icache_range);
 
 /*
