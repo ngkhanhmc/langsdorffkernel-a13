@@ -13,6 +13,7 @@
 #include <asm/cpufeature.h>
 #include <asm/alternative.h>
 #include <asm/asm-uaccess.h>
+#include <linux/export.h>
 
 /*
  *	caches_clean_inval_pou_macro(start,end) [fixup]
@@ -56,6 +57,8 @@ SYM_FUNC_START(caches_clean_inval_pou)
 	caches_clean_inval_pou_macro
 	ret
 SYM_FUNC_END(caches_clean_inval_pou)
+SYM_FUNC_ALIAS(__flush_icache_range, caches_clean_inval_pou)
+EXPORT_SYMBOL(__flush_icache_range);
 
 /*
  *	caches_clean_inval_user_pou(start,end)
